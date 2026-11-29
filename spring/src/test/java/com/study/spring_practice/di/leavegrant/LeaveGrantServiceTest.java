@@ -1,5 +1,6 @@
 package com.study.spring_practice.di.leavegrant;
 
+import com.study.spring_practice.di.leavegrant.Repository.InMemoryRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -64,5 +65,17 @@ public class LeaveGrantServiceTest {
         // then
         LeaveGrant leaveGrant = leaveGrantRepository.findByUserIdAndYear(userId, validFrom.getYear());
         assertNull(leaveGrant);
+    }
+
+    // TODO: ParameterizedTest
+    @Test
+    void calculateTestSuccess() {
+        // given
+        String workType = "REGULAR";
+        int yearsOfService = 1;
+        // when
+        int result = leaveGrantService.leaveGrantCalculate(workType, yearsOfService);
+        // then
+        assertEquals(10, result);
     }
 }
