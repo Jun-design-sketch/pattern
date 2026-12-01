@@ -1,0 +1,49 @@
+# macOS
+.DS_Store
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Keycloak runtime data
+/keycloak-data/
+/keycloak/data/
+/keycloak/backup/
+/keycloak/backups/
+/keycloak/*-users-*.json
+/keycloak/*-users.json
+
+# Authentication tokens and credentials
+tokens.json
+credentials.json
+secrets.json
+*.pem
+*.key
+*.p12
+*.jks
+
+# Java / Spring Boot / Gradle
+.gradle/
+build/
+target/
+out/
+*.class
+
+# React / Node.js
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.bak
