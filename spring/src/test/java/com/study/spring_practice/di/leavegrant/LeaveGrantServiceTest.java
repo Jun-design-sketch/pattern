@@ -1,6 +1,6 @@
 package com.study.spring_practice.di.leavegrant;
 
-import com.study.spring_practice.di.leavegrant.Repository.InMemoryRepository;
+import com.study.spring_practice.di.leavegrant.Repository.InMemoryGrantRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -13,7 +13,7 @@ public class LeaveGrantServiceTest {
     @Autowired
     private LeaveGrantService leaveGrantService;
     @Autowired
-    private InMemoryRepository leaveGrantRepository;
+    private InMemoryGrantRepository leaveGrantRepository;
 
     @Test
     void saveTestSuccess() {

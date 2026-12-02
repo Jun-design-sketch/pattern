@@ -42,6 +42,6 @@ public class LeaveGrantService {
         }
         LocalDate validTo = validFrom.plusYears(2).minusDays(1);
         LeaveGrant leaveGrant = new LeaveGrant(userId, leaveGrantId, validFrom, validTo, grantDays);
-        leaveGrantRepository.save(leaveGrant);
+        leaveGrantRepository.grant(leaveGrant);
     }
 }

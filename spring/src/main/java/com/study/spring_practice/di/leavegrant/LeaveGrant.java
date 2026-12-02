@@ -8,6 +8,7 @@ public class LeaveGrant {
     private final LocalDate validFrom;
     private final LocalDate validTo;
     private final int grantDays;
+    private int leftDays;
 
     public LeaveGrant(String userId, String leaveGrantId, LocalDate validFrom, LocalDate validTo, int grantDays) {
         this.userId = userId;
@@ -15,6 +16,7 @@ public class LeaveGrant {
         this.validFrom = validFrom;
         this.validTo = validTo;
         this.grantDays = grantDays;
+        this.leftDays = grantDays;
     }
 
     public String getUserId() {
@@ -35,5 +37,13 @@ public class LeaveGrant {
 
     public int getGrantDays() {
         return grantDays;
+    }
+
+    public int getLeftDays() {
+        return leftDays;
+    }
+
+    public void setLeftDays(int leftDays) {
+        this.leftDays = leftDays;
     }
 }
