@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { taskReducer } from "./taskreducer.ts";
+// npx vitest run
 
 describe("taskReducer", () => {
   it("starts an idle task", () => {
