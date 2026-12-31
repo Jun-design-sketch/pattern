@@ -3,6 +3,7 @@ package com.study.spring_practice.idempotency;
 import org.junit.jupiter.api.Test;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.*;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -44,5 +45,43 @@ class EventProcessorTest {
         assertFalse(processor.process("A"));
 
         assertEquals(2, attempts.get());
+    }
+
+    @Test
+    void preventsConcurrentDuplicateProcessing()
+            throws Exception {
+
+        AtomicInteger count = new AtomicInteger();
+
+        EventProcessor processor =
+                new EventProcessor(id -> {
+                    count.incrementAndGet();
+
+                    try {
+                        Thread.sleep(100);
+                    } catch (InterruptedException e) {
+                        Thread.currentThread().interrupt();
+                        throw new RuntimeException(e);
+                    }
+                });
+
+        ExecutorService executor =
+                Executors.newFixedThreadPool(2);
+
+        try {
+            Future<Boolean> first =
+                    executor.submit(() -> processor.process("A"));
+
+            Future<Boolean> second =
+                    executor.submit(() -> processor.process("A"));
+
+            boolean r1 = first.get(3, TimeUnit.SECONDS);
+            boolean r2 = second.get(3, TimeUnit.SECONDS);
+
+            assertEquals(1, count.get());
+            assertNotEquals(r1, r2);
+        } finally {
+            executor.shutdownNow();
+        }
     }
 }
